@@ -10,6 +10,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.*;
 
 import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpSession;
 import java.util.List;
 
 @RestController
@@ -32,12 +33,13 @@ public class UserController {
     public List<Student> studentList() {
         return studentMapper.queryAllStudent();
     }
-// 登录
+
+    // 登录
     @PostMapping("userLogin")
     public Result userLogin(@RequestBody LoginDTO loginDTO) throws Exception {
 
         log.info("username为{}，password为{}", loginDTO.getUsername(), loginDTO.getPassword());
-        String token=userService.login(loginDTO);
-        return Result.success(token);
+
+        return userService.login(loginDTO);
     }
 }

@@ -16,8 +16,9 @@ public class GlobalExceptionHandler {
      */
     @ExceptionHandler
     public Result exceptionHandler(Exception ex){
-        log.error("异常信息：{}", ex.getMessage());
+        log.error("未知信息：{}", ex.getMessage());
         return Result.error(ex.getMessage());
     }
+
 
 }

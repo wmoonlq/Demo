@@ -1,13 +1,13 @@
 package com.doc.service;
 
 import com.doc.entity.dto.LoginDTO;
-import lombok.extern.slf4j.Slf4j;
-import org.springframework.stereotype.Service;
+import com.doc.result.Result;
 
+import javax.servlet.http.HttpSession;
 
 
 public interface UserService {
 
 
-    String login(LoginDTO loginDTO) throws Exception;
+    Result login(LoginDTO loginDTO ) throws Exception;
 }

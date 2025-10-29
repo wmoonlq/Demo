@@ -1,16 +1,17 @@
 package com.doc.result;
 
 import com.doc.entity.pojo.Student;
+import com.doc.entity.pojo.User;
 
 
 public class UserHolder {
-    private static final ThreadLocal<Student> tl = new ThreadLocal<>();
+    private static final ThreadLocal<User> tl = new ThreadLocal<>();
 
-    public static void saveUser(Student user){
+    public static void saveUser(User user){
         tl.set(user);
     }
 
-    public static Student getUser(){
+    public static User getUser(){
         return tl.get();
     }
 
