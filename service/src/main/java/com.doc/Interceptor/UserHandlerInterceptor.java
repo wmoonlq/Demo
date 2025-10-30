@@ -33,7 +33,7 @@ public class UserHandlerInterceptor implements HandlerInterceptor {
         Map<Object, Object> userMap = stringRedisTemplate.opsForHash().entries(LOGIN_TOKEN+token);
         // 3.判断用户是否存在
         if (userMap.isEmpty()) {
-            return true;
+            return false;
         }
         // 5.将查询到的hash数据转为UserDTO
         User user = BeanUtil.fillBeanWithMap(userMap, new User(), false);

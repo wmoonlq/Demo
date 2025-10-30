@@ -1,8 +1,6 @@
 package com.doc.controller;
 
 import com.doc.entity.dto.LoginDTO;
-import com.doc.mapper.StudentMapper;
-import com.doc.entity.pojo.Student;
 import com.doc.result.Result;
 import com.doc.service.UserService;
 import lombok.AllArgsConstructor;
@@ -10,15 +8,14 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.*;
 
 import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpSession;
-import java.util.List;
+
 
 @RestController
 @RequestMapping("api")
 @Slf4j
 @AllArgsConstructor
 public class UserController {
-    StudentMapper studentMapper;
+
     UserService userService;
 
     @PostMapping("person")
@@ -29,10 +26,7 @@ public class UserController {
         return "success";
     }
 
-    @GetMapping("studentList")
-    public List<Student> studentList() {
-        return studentMapper.queryAllStudent();
-    }
+
 
     // 登录
     @PostMapping("userLogin")

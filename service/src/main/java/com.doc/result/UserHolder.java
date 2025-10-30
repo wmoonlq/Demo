@@ -1,6 +1,5 @@
 package com.doc.result;
 
-import com.doc.entity.pojo.Student;
 import com.doc.entity.pojo.User;
 
 
